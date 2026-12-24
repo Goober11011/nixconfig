@@ -10,7 +10,7 @@
       ./hardware-configuration.nix
     ];
 
-  nix.setting.experimental-features = [
+  nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
