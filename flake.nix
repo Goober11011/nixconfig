@@ -18,6 +18,10 @@
 				specialArgs = { inherit serpantinum; };
 				modules = [./hosts/desktop/configuration.nix serpantinum.nixosModules.default];
 			};
+
+			server = nixpkgs.lib.nixosSystem {
+				system = "x86_64-linux";
+				modules = [./hosts/server/configuration.nix]
  		};
 	};
 }
