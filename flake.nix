@@ -5,12 +5,19 @@
 	   serpantinum.url = "github:ilyamiro/serpantinum";
 };
 
- outputs = { self, nixpkgsi, serpantinum, ... }: {
-	nixosConfigurations = {
-		nixosConfigurations.laptop = nixpkgs.lib.nixosSystem  {
-   		system = "x86_64-linux";
+	outputs = { self, nixpkgs, serpantinum, ... }: {
+		nixosConfigurations = {
+			laptop = nixpkgs.lib.nixosSystem  {
+   			system = "x86_64-linux";
 	
-   		modules = [./hosts/laptop/configuration.nix];
-  		};
- 	};
+   			modules = [./hosts/laptop/configuration.nix];
+  			};
+
+			desktop = nixpkgs.lib.nixosSystem {
+				system = "x86_64-linux";
+				specialArgs = { inherit serpantinum; };
+				modules = [./hosts/desktop/configuration.nix serpantinum.nixosModules.default];
+			};
+ 		};
+	};
 }
