@@ -55,14 +55,14 @@
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
-  services.xserver.enable = true;
+  # services.xserver.enable = true;
 
   # Xwayland setup
-  programs.xwayland.enable = true;
+  # programs.xwayland.enable = true;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  # services.displayManager.sddm.enable = true;
+  # services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -106,17 +106,9 @@
     description = "paopac";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-	steam
-	discord
-	mullvad
-	mullvad-vpn
-	pkgs.jellyfin-desktop
-	pkgs.bitwarden-desktop
+	#mullvad-vpn
     ];
   };
-
-
-	programs.serpantinum.enable = true;
 
 	services.caddy = {
 		enable = true;
@@ -136,12 +128,12 @@
 	pkgs.jellyfin-ffmpeg
   ];
 
-  services.flatpak.enable = true;
+  #services.flatpak.enable = true;
 
-  programs.niri.enable = true;  
+  #programs.niri.enable = true;  
 
   # Install firefox.
-  programs.firefox.enable = true;
+  #programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -156,7 +148,6 @@
     pkgs.gh
     kitty
     jellyfin-ffmpeg
-    xwayland-satellite 
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
