@@ -55,7 +55,7 @@
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
-  # services.xserver.enable = true;
+  services.xserver.enable = false;
 
   # Xwayland setup
   # programs.xwayland.enable = true;
@@ -106,7 +106,6 @@
     description = "paopac";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-	#mullvad-vpn
     ];
   };
 
@@ -143,11 +142,12 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix!
-    git
-    pkgs.gh
-    kitty
-    jellyfin-ffmpeg
+   vim # Do not forget to add an editor to edit configuration.nix!
+   git
+   pkgs.gh
+   kitty
+   jellyfin-ffmpeg
+	btop
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
