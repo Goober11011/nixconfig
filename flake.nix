@@ -1,9 +1,9 @@
 {
  description = "Personal NixOS configurations";
 
- inputs = {nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-	   serpantinum.url = "github:ilyamiro/serpantinum";
-};
+	inputs = {nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+		serpantinum.url = "github:ilyamiro/serpantinum";
+	};
 
 	outputs = { self, nixpkgs, serpantinum, ... }: {
 		nixosConfigurations = {
@@ -21,7 +21,8 @@
 
 			server = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
-				modules = [./hosts/server/configuration.nix]
+				modules = [./hosts/server/configuration.nix];
+			};
  		};
 	};
 }
