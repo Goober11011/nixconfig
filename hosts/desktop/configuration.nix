@@ -153,6 +153,7 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix!
     git
+	 ollama
     pkgs.gh
     kitty
     jellyfin-ffmpeg
