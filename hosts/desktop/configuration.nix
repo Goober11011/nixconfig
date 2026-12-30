@@ -106,6 +106,7 @@
     description = "paopac";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
+	finamp
 	steam
 	discord
 	mullvad
@@ -137,6 +138,8 @@
   ];
 
   services.flatpak.enable = true;
+
+	services.mullvad-vpn.enable = true;
 
   programs.niri.enable = true;  
 
