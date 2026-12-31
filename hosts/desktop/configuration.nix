@@ -160,7 +160,11 @@
     pkgs.gh
     kitty
     jellyfin-ffmpeg
-    xwayland-satellite 
+    xwayland-satellite
+	 gcc
+	 cmake
+	 enet
+	 raylib 
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
