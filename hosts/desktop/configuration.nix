@@ -156,6 +156,7 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix!
 	 zed-editor
+	 vscode
     git
 	 ollama
     pkgs.gh
